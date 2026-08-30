@@ -71,7 +71,7 @@ def parse_user_intent(request: ChatRequest):
         raise HTTPException(status_code=500, detail="GROQ_API_KEY is not configured.")
     
     try:
-        llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+        llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
         structured_llm = llm.with_structured_output(TravelIntent)
         prompt = f"Extract the travel intent and parameters from the following user request: '{request.message}'"
         return structured_llm.invoke(prompt)
@@ -84,7 +84,7 @@ def run_agent_workflow(request: ChatRequest):
         raise HTTPException(status_code=500, detail="GROQ_API_KEY is not configured.")
     
     try:
-        llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+        llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
         structured_llm = llm.with_structured_output(TravelIntent)
 
         session_id = request.session_id or "default_session"
@@ -153,7 +153,7 @@ def run_agent_logic(message: str, session_id: str = "streamlit_user"):
         raise RuntimeError("GROQ_API_KEY is not configured.")
     
     try:
-        llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+        llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
         structured_llm = llm.with_structured_output(TravelIntent)
 
         session_id = session_id or "default_session"
